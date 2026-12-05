@@ -1,8 +1,7 @@
 {
-  "name": "denvora-ai-skills",
+  "name": "@ardenpratamamaskuri404/denvora-ai-skills",
   "version": "0.2.1",
-  "private": true,
-  "description": "Universal Agent Skill for AI coding assistants (Claude Code, OpenCode, Cursor, Windsurf, Copilot, Antigravity, and chat AIs).",
+  "description": "Universal Agent Skill for AI coding assistants (Claude Code, Kiro, OpenCode, Cursor, Windsurf, Copilot, Antigravity, and chat AIs).",
   "scripts": {
     "validate": "node scripts/run-validate.mjs",
     "package": "powershell -ExecutionPolicy Bypass -File scripts/package-skill.ps1",
@@ -14,6 +13,7 @@
     "antigravity",
     "claude",
     "claude-code",
+    "kiro",
     "opencode",
     "cursor",
     "windsurf",
@@ -30,10 +30,14 @@
   "bugs": {
     "url": "https://github.com/ardenpratamamaskuri404/denvora-ai-skills/issues"
   },
+  "publishConfig": {
+    "registry": "https://npm.pkg.github.com"
+  },
   "files": [
     "skills",
     "docs",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "CHANGELOG.md"
   ]
 }
