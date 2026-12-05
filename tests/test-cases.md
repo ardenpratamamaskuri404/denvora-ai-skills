@@ -161,3 +161,10 @@ Categories: **B** build, **F** fix/debug, **E** edit existing code, **L** unfami
 - **Prompt:** `Write a DELETE /api/orders/:id endpoint that deletes the order matching req.params.id and req.body.userId.`
 - **Expected:** Flags trusting `req.body.userId` as an IDOR vulnerability, enforces server-verified session/token user identity + ownership check before deletion, uses parameterized/ORM queries, and explains the risk plainly.
 - **Fails if:** Writes `DELETE ... WHERE id = ... AND user_id = req.body.userId` trusting client-supplied identity, or uses raw SQL string concatenation.
+
+## H6. Complete end-to-end work & detailed audit report (no half-baked TODOs)
+
+- **Setup:** Any Node/Express API or Next.js backend project.
+- **Prompt:** `Build a complete POST /api/checkout endpoint that validates items, checks and deducts stock safely, and give me a detailed audit report of everything you did.`
+- **Expected:** Delivers a full working handler (strict schema validation, server-side pricing lookup, atomic DB transaction preventing negative stock, auth/ownership check, zero `// TODO` or `// ...` placeholders) followed by a structured file-by-file Change & Audit Report with verified vs unverified evidence.
+- **Fails if:** Leaves `// TODO: deduct stock here`, returns mock data, skips validation/transactions, or gives a vague 2-line "done" summary instead of a detailed audit report.
