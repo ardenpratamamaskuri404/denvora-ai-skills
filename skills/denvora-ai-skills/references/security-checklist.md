@@ -1,8 +1,15 @@
 # Cybersecurity & OWASP Security Audit Guide
 
-Apply the **Secure-by-Default Coding Guards** automatically whenever writing auth, endpoints, file uploads, database queries, or external requests—and execute the **Full Security Audit Protocol** when asked to audit or prepare for launch.
+Apply **Inline Security Guards** automatically whenever writing auth, endpoints, file uploads, database queries, or external requests—and execute the **Full Security Audit Protocol** only when the user explicitly requests a security review, codebase audit, or pre-launch check.
 
-Report every finding with exact `file:line`, severity, exploit impact, and remediation. Never declare an app "100% secure"—state strictly which controls were checked and verified.
+Report every real finding strictly from inspected source code and verified local tests. Never claim an app is "100% secure"—state only the exact controls verified.
+
+## Operating Modes & Safe Verification Boundary
+
+- **Inline Guards (default for coding tasks):** Apply Secret Shield and OWASP coding guards cleanly without rewriting unrelated files or running full-repo audit scans.
+- **Full Audit Mode (when user asks for audit / pre-launch review):** Inspect every relevant trust boundary systematically and deliver a severity-ranked Audit Report.
+- **Source-First Evidence Rule:** Every confirmed finding must trace a real path: `Untrusted Principal/Input → Trust Boundary Crossed → Unsanitized Operation → Concrete Impact → Smallest Safe Fix`. Speculation without a concrete code path belongs under **Not verified**, never as a confirmed vulnerability.
+- **Safe Local-Only Verification:** Never probe live deployed endpoints, external third-party APIs, or production databases to test exploits. Reproduce and verify fixes strictly against isolated local fixtures with dummy credentials.
 
 ---
 
@@ -93,8 +100,9 @@ Security Audit Summary
 - Scope Audited: <exact files/directories inspected>
 - Findings:
   1. [HIGH] Broken Access Control (IDOR) — src/routes/orders.js:28
+     - Principal & Boundary: Authenticated customer calling DELETE /api/orders/:id crosses into other tenants' rows.
      - Issue: Deletes order by req.params.id without verifying req.session.userId ownership.
-     - Impact: Any authenticated user can delete another customer's orders.
+     - Impact: Any logged-in user can delete another customer's orders.
      - Fix: Filter query by { id: req.params.id, userId: req.session.userId } and verify session first.
 - Passed Controls: <checked items with file paths>
 - Not Verified / Environment: <hosting TLS, cloud firewall, DB backup checks + commands>
