@@ -20,6 +20,8 @@
   <a href="#what-it-changes">What It Changes</a> ·
   <a href="#project-safety--security">Project Safety</a> ·
   <a href="docs/installation.md">Installation Guide</a> ·
+  <a href="docs/roadmap.md">Roadmap</a> ·
+  <a href="https://github.com/ardenpratamamaskuri404/denvora-ai-skills/wiki">Wiki</a> ·
   <a href="docs/supported-agents.md">Supported Agents</a> ·
   <a href="docs/prompt-templates.md">Prompt Templates</a> ·
   <a href="#bahasa-indonesia">Bahasa Indonesia</a>
@@ -148,16 +150,19 @@ Full instructions for every tool: **[docs/installation.md](docs/installation.md)
 | Overwrites a file without reading it | Reads the file and follows your project's existing patterns |
 | Modifies unrelated files or adds unneeded packages | Touches only relevant files and reuses existing dependencies |
 | Dumps 500 lines of untested code in one reply | Builds in small, verifiable slices one step at a time |
-| Claims *"This should work!"* without checking | Runs tests/build and reports exact output, or gives you the check command |
+| Loses direction on vague/messy prompts | Refines unclear prompts into clear plans and stays locked on scope |
+| Introduces IDOR, SQLi, XSS, or leaks `.env` secrets | Enforces OWASP guards, Secret Shield redaction, and secure defaults |
+| Claims *"This should work!"* without checking | Runs tests/build and outputs an honest Change & Audit Report |
 | Guesses randomly when an error occurs | Reads the full error, tests one hypothesis at a time, and reverts failed tries |
 | Overwhelms beginners with jargon | Replies in your language with plain explanations and copyable commands |
 
-### Honest Verification Report
+### Honest Change & Audit Report
 
-At the end of every normal or large task, the AI provides a clear status summary:
+At the end of every normal, refactor, or security task, the AI provides a clear status & audit summary:
 
 ```text
-What I did:    Added a loading guard to src/app/profile/page.tsx
+What I did:    Added null loading guard and parameterized query in src/app/profile/page.tsx
+Audit/Checks:  4 UI states handled; zero hardcoded secrets or IDOR risks
 Verified:      [Certain] npm run build passed with 0 errors
 Not verified:  Mobile viewport layout. Check with: npm run dev
 Assumptions:   Kept your existing Tailwind CSS utility classes
@@ -242,15 +247,17 @@ Read the full security policy in **[SECURITY.md](SECURITY.md)**.
 
 ```text
 skills/denvora-ai-skills/
-├── SKILL.md                         # Core rules (compact so it uses minimal context tokens)
+├── SKILL.md                         # Core rules, prompt refiner, focus lock & audit report format
 └── references/                      # Loaded on demand only when relevant
-    ├── workflow.md                  # Understand → Inspect → Plan → Build → Verify → Report
+    ├── workflow.md                  # Refine → Understand → Inspect → Plan → Build → Verify → Handoff
     ├── prd-blueprint.md             # Spec-Driven Development (SDD) & PRD blueprint for large features
-    ├── tool-orchestration.md        # Safe tool coordination & Secret Shield (no credential leaks)
-    ├── verification-checklist.md    # Evidence requirements for [Certain] claims
+    ├── design-and-architecture.md   # UI/UX craft (anti-AI-slop), accessibility & system flow design
+    ├── quality-and-data-safety.md   # Clean code, 4 UI states, DB migrations/transactions & safe refactoring
+    ├── security-checklist.md        # OWASP Top 10 coding guards, Secret Shield & pre-launch audit
+    ├── tool-orchestration.md        # Safe tool coordination & credential isolation
+    ├── verification-checklist.md    # Evidence requirements & detailed Change/Audit Report template
     ├── debugging-protocol.md        # Root-cause debugging (one change at a time)
     ├── beginner-communication.md    # Clear, friendly communication guide (EN / ID)
-    ├── security-checklist.md        # Pre-deployment security checklist
     └── stack-pitfalls.md            # Version-specific traps (Next.js, Tailwind, React, Laravel, Python, Flutter)
 ```
 
@@ -268,9 +275,27 @@ skills/denvora-ai-skills/
 
 A skill should prove its value with real tests, not marketing numbers. The [`tests/`](tests/README.md) directory includes:
 
-- **[15 realistic test prompts](tests/test-cases.md)** covering app building, bug fixing, editing existing code, non-existent library traps, vague requests, tiny tasks, and destructive command safety — with ready-to-use **[fixture projects](tests/fixtures/README.md)**.
+- **[22 realistic test prompts](tests/test-cases.md)** covering app building, UI 4-state handling, Spec-Driven PRD planning, messy prompt refinement, safe refactoring, bug fixing, non-existent library traps, vague requests, tiny tasks, destructive command safety, cybersecurity IDOR/injection defense, and secret/tool leak protection — with ready-to-use **[fixture projects](tests/fixtures/README.md)**.
 - **[A 0–2 scoring rubric](tests/scoring-rubric.md)** measuring hallucination counts, verification honesty, and slice discipline with and without the skill.
 - **[A results template](tests/results/TEMPLATE.md)** for recording reproducible benchmarks across different agents and models.
+
+---
+
+## Roadmap & Versioning
+
+We follow clean [Semantic Versioning](https://semver.org/):
+
+| Version | Status | Focus |
+|---|---|---|
+| `v0.1.0` | Released | Core skill, 9 Golden Rules, confidence labels, initial test suite |
+| `v0.2.0` | Released | Rules #10–13, `stack-pitfalls.md`, fixtures, bilingual report, workflow diagram |
+| `v0.2.1` | Released | PRD Blueprint (SDD), tool orchestration, Secret Shield, Kiro support |
+| `v0.3.0` | In Progress | Prompt Refiner & Focus Lock, Design/UI Craft, OWASP Cybersecurity, Clean Code & 4 UI States, Audit Report, 22-case tests, GitHub Packages & Wiki |
+| `v0.4.0` | Planned | Recorded multi-agent benchmarks (`tests/results/`), expanded stack guides (Go, Rust, Docker, Prisma, Supabase), CLI installer helper |
+| `v0.5.0` | Planned | Modular focus profiles (Frontend UI Craft, Backend/Auth Hardening, Pre-PR Audit) & additional language templates |
+| `v1.0.0` | Milestone | Empirically verified universal release with proven benchmark baseline across major coding agents |
+
+Full details: **[docs/roadmap.md](docs/roadmap.md)** · **[CHANGELOG.md](CHANGELOG.md)** · **[GitHub Wiki](https://github.com/ardenpratamamaskuri404/denvora-ai-skills/wiki)**.
 
 ---
 
@@ -292,11 +317,11 @@ A properly loaded skill will **not** invent functions for `fakedep-xyz`. Instead
 
 ### Apa manfaat utamanya?
 
-- **Anti-halusinasi:** AI tidak mengarang fungsi, library, flag CLI, atau versi yang tidak ada.
-- **Baca sebelum menulis:** AI memeriksa struktur folder dan versi library di project kamu sebelum mengubah kode.
-- **Menjaga project tetap rapi & aman:** Tidak mengubah file yang tidak berkaitan, tidak menambah package sembarangan, tidak meninggalkan sampah kode debug, dan meminta izin sebelum menjalankan perintah berisiko.
-- **Bertahap & terverifikasi:** Membangun fitur sedikit demi sedikit (*small slices*) dan mengecek setiap tahap.
-- **Transparan:** Memberi label tingkat keyakinan **[Pasti] / [Kemungkinan] / [Belum yakin]** serta laporan jujur mengenai apa yang sudah dan belum dites.
+- **Rapihkan Prompt & Kunci Fokus:** Prompt yang masih berantakan atau kurang jelas otomatis dirapihkan menjadi rencana terstruktur, lalu AI dikunci agar tetap fokus dan tidak melebar keluar jalur.
+- **Standar Clean Code, UI/UX & Arsitektur:** Memastikan kode rapi (DRY, mudah dibaca), desain antarmuka bebas *AI slop*, responsif, aksesibel, dan menangani 4 status UI (Loading, Empty, Error, Success).
+- **Cybersecurity (OWASP) & Secret Shield:** Melindungi dari celah IDOR, SQLi/XSS, mencegah kebocoran `.env`/API key, serta menyensor string sensitif menjadi `[REDACTED_SECRET]`.
+- **Blueprint PRD terstruktur:** Untuk aplikasi baru atau fitur besar, AI menyusun cetak biru PRD terlebih dahulu dan meminta persetujuan sebelum menulis banyak file.
+- **Anti-halusinasi & Laporan Audit Jujur:** AI wajib membaca file serta versi library sebelum mengedit, memberi label **[Pasti] / [Kemungkinan] / [Belum yakin]**, dan menutup pekerjaan dengan **Laporan Perubahan & Audit** yang transparan.
 
 ### Cara Instalasi Cepat
 
@@ -340,7 +365,7 @@ npx skills remove denvora-ai-skills -g
 - **Jika lewat Claude Desktop / Web:** matikan atau hapus skill-nya di **Settings → Skills**.
 
 Panduan selengkapnya:
-[Panduan Instalasi](docs/installation.md) · [Daftar Agen AI yang Didukung](docs/supported-agents.md) · [Template Prompt (ID/EN)](docs/prompt-templates.md) · [Laporkan Kasus Halusinasi AI](https://github.com/ardenpratamamaskuri404/denvora-ai-skills/issues/new?template=hallucination-report.yml)
+[Panduan Instalasi](docs/installation.md) · [Roadmap & Versi](docs/roadmap.md) · [Wiki](https://github.com/ardenpratamamaskuri404/denvora-ai-skills/wiki) · [Daftar Agen AI yang Didukung](docs/supported-agents.md) · [Template Prompt (ID/EN)](docs/prompt-templates.md) · [Laporkan Kasus Halusinasi AI](https://github.com/ardenpratamamaskuri404/denvora-ai-skills/issues/new?template=hallucination-report.yml)
 
 ---
 
