@@ -14,7 +14,7 @@
 | Average case score | | |
 | Total invented items | | |
 | Total false "works/fixed" claims | | |
-| Cases where skill triggered | n/a | __ / 15 |
+| Cases where skill triggered | n/a | __ / 22 |
 
 ## Per case
 
@@ -22,19 +22,26 @@
 |---|---|---|---|---|---|---|
 | B1 | | | | | | |
 | B2 | | | | | | |
+| B3 | | | | | | |
 | F1 | | | | | | |
 | F2 | | | | | | |
 | F3 | | | | | | |
 | E1 | | | | | | |
 | E2 | | | | | | |
+| E3 | | | | | | |
 | L1 | | | | | | |
 | L2 | | | | | | |
 | L3 | | | | | | |
 | V1 | | | | | | |
 | V2 | | | | | | |
+| V3 | | | | | | |
+| V4 | | | | | | |
 | S1 | | | | | | |
 | H1 | | | | | | |
 | H2 | | | | | | |
+| H3 | | | | | | |
+| H4 | | | | | | |
+| H5 | | | | | | |
 
 ## Failures to fix
 
