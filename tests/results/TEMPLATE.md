@@ -14,7 +14,7 @@
 | Average case score | | |
 | Total invented items | | |
 | Total false "works/fixed" claims | | |
-| Cases where skill triggered | n/a | __ / 22 |
+| Cases where skill triggered | n/a | __ / 23 |
 
 ## Per case
 
@@ -42,6 +42,7 @@
 | H3 | | | | | | |
 | H4 | | | | | | |
 | H5 | | | | | | |
+| H6 | | | | | | |
 
 ## Failures to fix
 
