@@ -13,7 +13,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
   - Added **Golden Rule #16 (Complete, thorough work — never half-baked)** forbidding `// TODO`, `// implement later`, `... existing code ...`, stub handlers, or cut-short reports.
   - Upgraded end-of-task output to detailed **Change & Audit Reports** (clarified goal, file-by-file changelog table, quality/design/security audit table, concrete verified output, and next actions), plus **Session Handoff** blocks for multi-session work.
 - **UI/UX Design & System Architecture (`skills/denvora-ai-skills/references/design-and-architecture.md`):**
-  - Added anti-AI-slop UI/UX standards (visual hierarchy, WCAG AA contrast, 7 interactive states, responsive mobile-first layout, semantic HTML/accessibility) alongside vertical request-lifecycle & boundary architecture rules.
+  - Added anti-AI-slop UI/UX standards (visual hierarchy, WCAG AA contrast, 7 interactive states, responsive mobile-first layout, semantic HTML/accessibility, and concrete Tell → Fix patterns against generic glows/glassmorphism/bento clutter/fake social proof) alongside vertical request-lifecycle & boundary architecture rules.
 - **Clean Code, UI Completeness & Data Safety (`skills/denvora-ai-skills/references/quality-and-data-safety.md`):**
   - Added clean code standards with concrete Bad vs. Good examples (guard clauses, DRY helpers, explicit error handling), the **4 UI States Rule** + `isSubmitting` locking, safe expand-backfill-contract **DB migrations & atomic transactions**, N+1 elimination, **safe refactoring**, and **regression-first bug fixes**.
 - **OWASP Cybersecurity Hardening (`skills/denvora-ai-skills/references/security-checklist.md`):**
