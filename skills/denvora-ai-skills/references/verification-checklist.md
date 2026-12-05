@@ -1,56 +1,53 @@
-# Verification checklist
+# Verification & Audit Checklist
 
-Use this checklist before claiming a task is "done", "fixed", or "working".
+Use this checklist before claiming ANY task is "done", "fixed", "refactored", or "audited". Never cut corners with a vague summary when complete detail and verification evidence are needed.
 
-## The evidence rule
+---
 
-A claim is **[Certain]** (or **[Pasti]**) only when you have direct evidence from this session:
+## 1. The Evidence Rule
 
-- You ran a command and inspected its output, or
-- You read the exact project file or official documentation that proves it.
+A claim is **[Certain]** (or **[Pasti]**) ONLY when backed by direct evidence observed in this session:
+- You ran a command after your final edit and inspected its real exit code & output, OR
+- You directly read the exact source file, lockfile, or official documentation proving it.
 
-Otherwise, label it **[Likely]** (**[Kemungkinan]**) or **[Unsure]** (**[Belum yakin]**).
+Otherwise, mark the claim strictly as **[Likely]** (**[Kemungkinan]**) or **[Unsure]** (**[Belum yakin]**).
 
-## Before claiming a slice works
+---
 
-- [ ] Code is saved in the right file(s), following existing project structure
-- [ ] Every imported package is listed in the project's dependency file (`package.json`, `requirements.txt`, `composer.json`, etc.)
-- [ ] Every function, method, prop, and CLI flag exists in the installed version
-- [ ] Unrelated files were **not** modified, moved, or reformatted
-- [ ] No temporary debug logs (`console.log`, `print`, `dd`), scratch scripts, or `.bak` files are left behind
-- [ ] No real logic was silently replaced with hardcoded mock data, skipped tests (`.skip`/`xit`), or weakened assertions
-- [ ] The strongest available check was run **after the final edit** (tests, build, type-check, run, or lint) and its output was inspected
-- [ ] Static build/type-check is not confused with runtime verification (compilation passing does not prove UI/API behavior works)
-- [ ] Existing tests and build still pass
+## 2. Pre-Completion Verification Checklist
 
-## Before claiming a bug is fixed
+### Implementation & Clean Code
+- [ ] Every requirement from the refined prompt / locked PRD goal is implemented end to end (zero half-baked slices)
+- [ ] Zero `// TODO`, `// implement later`, `... existing code ...`, stub functions, or dummy placeholder arrays pretending to be persistence
+- [ ] Code lives in the right files matching existing conventions (ESM vs CJS, TS strictness, directory patterns)
+- [ ] Unrelated files were **not** modified, renamed, or reformatted
+- [ ] Temporary debug logs (`console.log`, `print`, `dd`), scratch files, and `.bak` files are completely removed
 
-- [ ] The original error message and stack trace were read (or reproduced)
-- [ ] After the fix, the steps that triggered the error no longer fail
-- [ ] Any failed fix attempts from earlier hypotheses were reverted cleanly
-- [ ] The root cause is fixed, not silently swallowed with an empty `try/catch`
+### Quality, UI, Data & Security
+- [ ] Every imported package exists in dependencies (`package.json`, `requirements.txt`, `composer.json`, etc.) and every called API exists in the installed version
+- [ ] Interactive UI views handle **Loading, Empty, Error, and Success** states plus submit button locking (`isSubmitting`)
+- [ ] Database changes use new migrations + atomic transactions where multi-step consistency matters
+- [ ] OWASP security guards verified: auth & ownership checks (anti-IDOR), parameterized queries, input validation, zero leaked secrets or `process.env` dumps
 
-## When you cannot run commands
+### Execution Verification
+- [ ] Zero silent hardcoded mocks, skipped tests (`.skip`/`xit`), or weakened assertions hiding failures
+- [ ] The strongest check available ran **after the final cleanup edit** (tests, type-check, build, runtime smoke test, lint) and passed
+- [ ] Static build passing is **not** conflated with runtime/UI behavior passing
 
-Some AI environments (such as web chat windows) cannot execute terminal commands. In that case:
+---
 
-1. State clearly: "I could not run this command in this environment."
-2. Provide the exact command(s) in a copyable code block.
-3. Describe what the user should see if it works, and what error output to share if it fails.
+## 3. When Commands Cannot Run
 
-Example:
+In chat-only environments without terminal execution:
+1. State explicitly: `I could not run terminal commands in this environment.`
+2. Provide the exact copy-paste command(s) matching the user's OS/shell (PowerShell vs bash/zsh).
+3. Describe the exact success output to look for and what to share if it fails.
 
-```text
-[Not verified] I cannot run terminal commands here. Please run:
+---
 
-    npm run build
+## 4. Common Verification Commands by Stack
 
-You should see "Compiled successfully". If an error appears, copy the full message from the terminal and paste it here.
-```
-
-## Common verification commands by stack
-
-Always check the project's `package.json` / `Makefile` / `README.md` first to see which scripts are configured.
+Always inspect `package.json`, `Makefile`, or CI workflows first for project-specific scripts:
 
 | Stack | Run | Test | Build / Static check |
 |---|---|---|---|
@@ -60,28 +57,74 @@ Always check the project's `package.json` / `Makefile` / `README.md` first to se
 | Flutter / Dart | `flutter run` | `flutter test` | `flutter analyze` |
 | Go | `go run .` | `go test ./...` | `go vet ./...`, `go build ./...` |
 
-## Phrases to avoid without evidence
+---
 
-Do not say: *"should work"*, *"this will fix it"*, *"everything is done"*, *"fully tested"*, or *"production ready"* unless backed by verification output. State specifically what you checked.
+## 5. Phrases Forbidden Without Observed Proof
 
-## Detailed Change & Audit Report (for audits, refactors, or large features)
+Never write: *"should work"*, *"this will fix it"*, *"everything is done"*, *"fully tested"*, or *"100% secure"* unless proven by command output inspected after your final edit.
 
-When the user asks for a security audit, code review, or full summary of changes, expand the end-of-task report with exact file paths, findings, and checks:
+---
 
-```text
-1. Goal Locked:       <clarified scope and constraints>
-2. Files Changed:     <exact file path -> what changed and why>
-3. Security & Design: <OWASP/secret checks, clean-code/UI/DB guards checked>
-4. Verified Evidence: <commands run and observed output>
-5. Risks / Open:      <unverified paths, remaining items, exact check command>
+## 6. Detailed Change & Audit Report (For Audits, Refactors, or Multi-File Features)
+
+When delivering non-trivial features, refactors, security audits, or whenever the user asks for full detail, always provide this complete structured report instead of a superficial summary:
+
+### English Format
+```markdown
+## Change & Audit Report
+
+### 1. Clarified Goal & Locked Scope
+- **Active Goal:** <refined goal + chosen sensible defaults>
+- **Scope Discipline:** <confirm untouched files remained clean; zero unrequested side edits>
+
+### 2. File-by-File Changes
+| File | Change Type | What Changed & Why |
+|---|---|---|
+| `src/...` | Created / Modified | <exact symbols modified and concrete behavior added> |
+
+### 3. Quality, Design & Security Audit
+| Area | Status | Concrete Check / Evidence |
+|---|---|---|
+| Clean Code & Completeness | `[PASS / N/A]` | Zero `TODO`s/stubs; shallow guards; DRY helpers verified |
+| UI/UX & 4 UI States | `[PASS / N/A]` | Loading, empty, error, success & mobile layout checked |
+| Data & Migration Safety | `[PASS / N/A]` | Parameterized queries, atomic transactions, paginated reads |
+| Cybersecurity & Secret Shield | `[PASS / RISK]` | Auth/ownership checks verified; zero secrets echoed (`[REDACTED_SECRET]`) |
+
+### 4. Verification Evidence
+- **[Certain]** `<command ran after final edit>` → `<observed exit code and output summary>`
+- **Not verified:** `<exact untested runtime/viewport/integration path>` → check with: `<exact command>`
+
+### 5. Assumptions, Risks & Next Step
+- **Assumptions:** <defaults chosen>
+- **Next step:** <one concrete actionable next step>
 ```
 
-Untuk Bahasa Indonesia:
+### Format Bahasa Indonesia
+```markdown
+## Laporan Perubahan & Audit Lengkap
 
-```text
-1. Tujuan Terkunci:   <scope dan batasan yang disepakati>
-2. Daftar Perubahan:  <path file -> apa yang diubah dan alasannya>
-3. Audit & Kualitas:  <cek keamanan/OWASP, clean code, desain/UI, dan data>
-4. Bukti Verifikasi:  <perintah yang dijalankan dan hasil aslinya>
-5. Risiko / Sisa:     <bagian yang belum dites + perintah pengecekannya>
+### 1. Tujuan Terkunci & Scope
+- **Tujuan Aktif:** <tujuan hasil perapihan prompt + asumsi default>
+- **Disiplin Scope:** <pastikan file di luar tugas tetap utuh; nol perubahan tak diminta>
+
+### 2. Daftar Perubahan per File
+| File | Aksi | Ringkasan Perubahan & Alasannya |
+|---|---|---|
+| `src/...` | Baru / Diubah | <fungsi/komponen yang diubah beserta perilaku konkretnya> |
+
+### 3. Audit Kualitas, Desain & Keamanan
+| Aspek | Status | Bukti Pemeriksaan Konkret |
+|---|---|---|
+| Clean Code & Kelengkapan | `[PASS / N/A]` | Nol `TODO`/placeholder; fungsi ringkas & rapi; nol dead code |
+| UI/UX & 4 Status UI | `[PASS / N/A]` | Loading, empty, error, success & responsif mobile dicek |
+| Keamanan Data & DB | `[PASS / N/A]` | Query terparameterisasi, transaksi atomik, paginasi aktif |
+| Cybersecurity & Secret Shield | `[PASS / RISK]` | Cek kepemilikan/anti-IDOR aman; nol `.env`/kunci bocor |
+
+### 4. Bukti Verifikasi Nyata
+- **[Pasti]** `<perintah yang dijalankan setelah edit terakhir>` → `<kode keluar & ringkasan hasil asli>`
+- **Belum dicek:** `<bagian yang belum bisa dites>` → cek dengan: `<perintah spesifik>`
+
+### 5. Asumsi, Risiko & Langkah Selanjutnya
+- **Asumsi:** <default yang dipilih>
+- **Langkah berikutnya:** <satu langkah jelas selanjutnya>
 ```
