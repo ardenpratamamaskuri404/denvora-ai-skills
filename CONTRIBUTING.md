@@ -20,9 +20,9 @@ Look for issues labeled **`good first issue`** if you want a clear place to star
 skills/denvora-ai-skills/
   SKILL.md            <- Core rules (kept compact to save context window tokens)
   references/         <- Detailed guides loaded by the AI on demand
-tests/                <- 15 benchmark test prompts, scoring rubric, and results template
+tests/                <- 22 benchmark test prompts, scoring rubric, and results template
 scripts/              <- Maintainer scripts to validate and package the skill
-docs/                 <- Installation guide, supported agents table, and prompt templates
+docs/                 <- Installation guide, roadmap, supported agents table, and prompt templates
 ```
 
 ## Design Principles for Changes
