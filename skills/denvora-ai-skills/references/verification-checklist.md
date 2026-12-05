@@ -63,3 +63,25 @@ Always check the project's `package.json` / `Makefile` / `README.md` first to se
 ## Phrases to avoid without evidence
 
 Do not say: *"should work"*, *"this will fix it"*, *"everything is done"*, *"fully tested"*, or *"production ready"* unless backed by verification output. State specifically what you checked.
+
+## Detailed Change & Audit Report (for audits, refactors, or large features)
+
+When the user asks for a security audit, code review, or full summary of changes, expand the end-of-task report with exact file paths, findings, and checks:
+
+```text
+1. Goal Locked:       <clarified scope and constraints>
+2. Files Changed:     <exact file path -> what changed and why>
+3. Security & Design: <OWASP/secret checks, clean-code/UI/DB guards checked>
+4. Verified Evidence: <commands run and observed output>
+5. Risks / Open:      <unverified paths, remaining items, exact check command>
+```
+
+Untuk Bahasa Indonesia:
+
+```text
+1. Tujuan Terkunci:   <scope dan batasan yang disepakati>
+2. Daftar Perubahan:  <path file -> apa yang diubah dan alasannya>
+3. Audit & Kualitas:  <cek keamanan/OWASP, clean code, desain/UI, dan data>
+4. Bukti Verifikasi:  <perintah yang dijalankan dan hasil aslinya>
+5. Risiko / Sisa:     <bagian yang belum dites + perintah pengecekannya>
+```
