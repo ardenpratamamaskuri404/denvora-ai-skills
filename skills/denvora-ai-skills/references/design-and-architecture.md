@@ -66,6 +66,19 @@ Never style only the resting state! Every interactive control must handle:
 
 ---
 
+### Concrete Anti-AI-Slop Pattern Matrix
+
+Catch and replace these common generic AI interface habits before finalizing any UI:
+
+| Common AI Tell | Why it fails real users | Intentional Fix |
+|---|---|---|
+| **Default blue-purple / neon hero glow** | Signals a zero-identity template and hurts text legibility. | Derive colors from the project's actual brand/neutral surfaces; keep gradients only if serving clear hierarchy. |
+| **Frosted glass (`backdrop-blur`) everywhere** | Blurs foreground and background together, flattening visual priority. | Keep surfaces crisp and solid; reserve translucency for at most 1–2 intentional overlay elements (e.g., sticky bar). |
+| **Identical pill radii & floating shadows on every box** | Makes inputs, cards, badges, and primary buttons indistinguishable. | Differentiate radii (`rounded-md` inputs vs `rounded-xl` containers) and keep most cards flat with `1px` borders. |
+| **Monotonous bento cards / uniform 3-step grids** | Forces real product content into artificial copy-paste shapes. | Match layout directly to content weight—highlight primary features clearly instead of making 6 identical icon cards. |
+| **Dark-only theme without purpose** | Content-heavy tools often read worse in forced neon-dark palettes. | Match theme to product context or offer a clean light/dark system with verified WCAG contrast in both modes. |
+| **Fake "Trusted By" logos or invented metrics** | Erodes trust immediately when placeholder logos/numbers have no backing. | Never fabricate testimonials, partner logos, or statistics; use real data or omit the section honestly. |
+
 ## 3. Data-Driven Screen Completeness
 
 Every view loading remote or persisted data must wire all **4 UI States** (Loading, Empty, Error with retry, and Null-Safe Success) end to end. See [quality-and-data-safety.md](quality-and-data-safety.md) for exact rules and code patterns.
