@@ -144,4 +144,44 @@ Kasih label [Pasti], [Kemungkinan], atau [Belum yakin].
 
 ---
 
+## Safe refactoring (without breaking existing behavior)
+
+**English**
+
+```
+Refactor <file or module> to make it cleaner without changing any behavior.
+First find all callers and imports, keep existing API field names intact, and verify all tests/builds pass afterward.
+```
+
+**Bahasa Indonesia**
+
+```
+Rapikan kode di <file atau modul> tanpa mengubah perilaku atau merusak fitur yang sudah jalan.
+Cek dulu semua file yang memanggil fungsi ini, pertahankan format respon/field yang sudah ada, lalu jalankan test/build setelah selesai.
+```
+
+---
+
+## Continue from a previous session (Context Handoff)
+
+**English**
+
+```
+We are continuing work on this project. Read the existing project structure first, check what is already implemented, and summarize what remains before editing any files.
+
+Previous progress:
+<paste your last verification report or Session Handoff block here>
+```
+
+**Bahasa Indonesia**
+
+```
+Kita lanjutkan pengerjaan project ini. Baca dulu struktur file yang sudah ada, cek bagian mana yang sudah jadi, lalu rangkum sisa pekerjaannya sebelum mengedit file apa pun.
+
+Progres terakhir:
+<tempel laporan terakhir atau blok Session Handoff di sini>
+```
+
+---
+
 Want templates in another language? Contributions are welcome, see [CONTRIBUTING.md](../CONTRIBUTING.md).
