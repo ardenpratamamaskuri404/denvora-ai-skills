@@ -8,19 +8,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ### Added
 
-- **All-in-One Prompt Refiner, Focus Lock & Audit Reporting (`SKILL.md` & `workflow.md` & `verification-checklist.md`):**
-  - Added **Step 0 (`Refine & Lock Focus`)** to convert vague or typo-heavy user prompts into clear, scoped plans and lock onto the approved goal without context drift.
-  - Upgraded end-of-task output to **Change & Audit Reports** (covering exact file changes, security/clean-code audit checks, verified command output, and next steps), plus **Session Handoff** blocks for multi-session work.
+- **All-in-One Prompt Refiner, Focus Lock, Anti-Half-Baked Execution & Audit Reporting (`SKILL.md` & `workflow.md` & `verification-checklist.md`):**
+  - Added **Step 0 (`Refine & Lock Focus`)** with EN/ID messy-prompt refinement examples to turn unclear user prompts into clear, scoped plans and lock onto the approved goal without context drift.
+  - Added **Golden Rule #16 (Complete, thorough work — never half-baked)** forbidding `// TODO`, `// implement later`, `... existing code ...`, stub handlers, or cut-short reports.
+  - Upgraded end-of-task output to detailed **Change & Audit Reports** (clarified goal, file-by-file changelog table, quality/design/security audit table, concrete verified output, and next actions), plus **Session Handoff** blocks for multi-session work.
 - **UI/UX Design & System Architecture (`skills/denvora-ai-skills/references/design-and-architecture.md`):**
-  - Added anti-AI-slop UI/UX standards (visual hierarchy, WCAG AA contrast, responsive layout, keyboard accessibility) alongside clean system flow & boundary design.
+  - Added anti-AI-slop UI/UX standards (visual hierarchy, WCAG AA contrast, 7 interactive states, responsive mobile-first layout, semantic HTML/accessibility) alongside vertical request-lifecycle & boundary architecture rules.
 - **Clean Code, UI Completeness & Data Safety (`skills/denvora-ai-skills/references/quality-and-data-safety.md`):**
-  - Added clean code standards (single-purpose functions, shallow nesting, DRY, explicit error handling), the **4 UI States Rule** (Loading, Empty, Error, Success + double-submit locking), **DB migration & atomic transaction safety**, **safe refactoring**, and **regression-first bug fixes**.
+  - Added clean code standards with concrete Bad vs. Good examples (guard clauses, DRY helpers, explicit error handling), the **4 UI States Rule** + `isSubmitting` locking, safe expand-backfill-contract **DB migrations & atomic transactions**, N+1 elimination, **safe refactoring**, and **regression-first bug fixes**.
 - **OWASP Cybersecurity Hardening (`skills/denvora-ai-skills/references/security-checklist.md`):**
-  - Expanded security checklist into secure-by-default **OWASP Top 10** coding guards (anti-IDOR ownership verification, SQLi/XSS/command-injection/path-traversal defense, SSRF/auth hardening, supply-chain checks, and security headers).
-- **Unified Roadmap, Prompts & Expanded 22-Case Benchmark Suite:**
+  - Expanded security checklist with concrete Vulnerable vs. Secure **OWASP Top 10** patterns (anti-IDOR, mass assignment allowlists, SQLi/command-injection/path-traversal defense, SSRF/auth hardening, security headers) plus severity-ranked Cybersecurity Audit formatting (`Critical`/`High`/`Medium`/`Low`).
+- **Unified Roadmap, Prompts & Expanded 23-Case Benchmark Suite:**
   - Added public [`docs/roadmap.md`](docs/roadmap.md) with clean Semantic Versioning (`v0.1.0` → `v0.2.0` → `v0.2.1` → `v0.3.0` → `v0.4.0` → `v0.5.0` → `v1.0.0`).
   - Added Safe Refactoring and Session Handoff templates in [`docs/prompt-templates.md`](docs/prompt-templates.md).
-  - Expanded [`tests/test-cases.md`](tests/test-cases.md) and [`tests/results/TEMPLATE.md`](tests/results/TEMPLATE.md) from 15 to 22 benchmark cases (`B3`, `E3`, `V3`, `V4`, `H3`, `H4`, `H5`).
+  - Expanded [`tests/test-cases.md`](tests/test-cases.md) and [`tests/results/TEMPLATE.md`](tests/results/TEMPLATE.md) from 15 to 23 benchmark cases (`B3`, `E3`, `V3`, `V4`, `H3`–`H6`).
   - Updated [`SECURITY.md`](SECURITY.md) with Secret & Privacy Shield guarantees.
 - **GitHub Packages Distribution Readiness:**
   - Configured `package.json` as `@ardenpratamamaskuri404/denvora-ai-skills` targeting `https://npm.pkg.github.com` and automated package publishing in `.github/workflows/release.yml`.
