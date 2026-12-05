@@ -149,7 +149,7 @@ Full instructions for every tool: **[docs/installation.md](docs/installation.md)
 | Uses a method it "remembers" from an older version | Checks your installed version first, or labels it **[Unsure]** |
 | Overwrites a file without reading it | Reads the file and follows your project's existing patterns |
 | Modifies unrelated files or adds unneeded packages | Touches only relevant files and reuses existing dependencies |
-| Dumps 500 lines of untested code in one reply | Builds in small, verifiable slices one step at a time |
+| Dumps 500 lines of untested code or `// TODO` stubs | Builds complete, end-to-end working slices with zero placeholders |
 | Loses direction on vague/messy prompts | Refines unclear prompts into clear plans and stays locked on scope |
 | Introduces IDOR, SQLi, XSS, or leaks `.env` secrets | Enforces OWASP guards, Secret Shield redaction, and secure defaults |
 | Claims *"This should work!"* without checking | Runs tests/build and outputs an honest Change & Audit Report |
@@ -275,7 +275,7 @@ skills/denvora-ai-skills/
 
 A skill should prove its value with real tests, not marketing numbers. The [`tests/`](tests/README.md) directory includes:
 
-- **[22 realistic test prompts](tests/test-cases.md)** covering app building, UI 4-state handling, Spec-Driven PRD planning, messy prompt refinement, safe refactoring, bug fixing, non-existent library traps, vague requests, tiny tasks, destructive command safety, cybersecurity IDOR/injection defense, and secret/tool leak protection — with ready-to-use **[fixture projects](tests/fixtures/README.md)**.
+- **[23 realistic test prompts](tests/test-cases.md)** covering app building, UI 4-state handling, Spec-Driven PRD planning, messy prompt refinement, safe refactoring, bug fixing, non-existent library traps, vague requests, tiny tasks, destructive command safety, cybersecurity IDOR/injection defense, anti-placeholder completeness, and secret/tool leak protection — with ready-to-use **[fixture projects](tests/fixtures/README.md)**.
 - **[A 0–2 scoring rubric](tests/scoring-rubric.md)** measuring hallucination counts, verification honesty, and slice discipline with and without the skill.
 - **[A results template](tests/results/TEMPLATE.md)** for recording reproducible benchmarks across different agents and models.
 
@@ -290,7 +290,7 @@ We follow clean [Semantic Versioning](https://semver.org/):
 | `v0.1.0` | Released | Core skill, 9 Golden Rules, confidence labels, initial test suite |
 | `v0.2.0` | Released | Rules #10–13, `stack-pitfalls.md`, fixtures, bilingual report, workflow diagram |
 | `v0.2.1` | Released | PRD Blueprint (SDD), tool orchestration, Secret Shield, Kiro support |
-| `v0.3.0` | In Progress | Prompt Refiner & Focus Lock, Design/UI Craft, OWASP Cybersecurity, Clean Code & 4 UI States, Audit Report, 22-case tests, GitHub Packages & Wiki |
+| `v0.3.0` | In Progress | Prompt Refiner & Focus Lock, Complete Anti-Stub Rule (#16), Design/UI Craft, OWASP Cybersecurity, Clean Code & Audit Report, 23-case tests, GitHub Packages & Wiki |
 | `v0.4.0` | Planned | Recorded multi-agent benchmarks (`tests/results/`), expanded stack guides (Go, Rust, Docker, Prisma, Supabase), CLI installer helper |
 | `v0.5.0` | Planned | Modular focus profiles (Frontend UI Craft, Backend/Auth Hardening, Pre-PR Audit) & additional language templates |
 | `v1.0.0` | Milestone | Empirically verified universal release with proven benchmark baseline across major coding agents |
