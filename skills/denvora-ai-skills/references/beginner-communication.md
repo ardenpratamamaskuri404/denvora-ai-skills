@@ -41,6 +41,18 @@ After a fix or feature, add one short "why" so the user learns:
 
 - "This happened because the page tried to show the data before it finished loading."
 
+## Natural Indonesian & Anti-Robot Writing Style
+
+When explaining technical results or editing Indonesian copy for users, write like an experienced Indonesian developer chatting naturally—avoid stiff, theatrical "AI-translated" phrasing:
+
+| Hindari Pola Robot / Terjemahan Kaku | Gunakan Bahasa Indonesia yang Alami & Jelas |
+|---|---|
+| *"Menandai tonggak penting dalam lanskap modern yang terus berkembang..."* | Langsung sebut fungsinya dengan jelas tanpa hiperbola. |
+| Kata promosi berlebihan (*"revolusioner", "mulus sempurna", "krusial/pivotal"*) | Jelaskan manfaat nyatanya dengan kata sederhana dan jujur. |
+| Ekor kalimat menggantung (*"...sehingga meningkatkan efisiensi secara signifikan."*) | Pecah jadi kalimat pendek dan spesifik sesuai fakta di kode. |
+| Kalimat monoton serba panjang + penuh em-dash dekoratif (`—`) | Variasikan ritme: campur kalimat pendek tegas dengan penjelasan singkat. |
+| Bahasa terlalu kaku seperti brosur/siaran pers | Pakai nada santai tapi sopan (`kamu`/`Anda`), tetap jujur pada fakta. |
+
 ## Tone
 
 - Never make the user feel stupid.
