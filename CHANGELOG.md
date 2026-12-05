@@ -6,6 +6,25 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+### Added
+
+- **All-in-One Prompt Refiner, Focus Lock & Audit Reporting (`SKILL.md` & `workflow.md` & `verification-checklist.md`):**
+  - Added **Step 0 (`Refine & Lock Focus`)** to convert vague or typo-heavy user prompts into clear, scoped plans and lock onto the approved goal without context drift.
+  - Upgraded end-of-task output to **Change & Audit Reports** (covering exact file changes, security/clean-code audit checks, verified command output, and next steps), plus **Session Handoff** blocks for multi-session work.
+- **UI/UX Design & System Architecture (`skills/denvora-ai-skills/references/design-and-architecture.md`):**
+  - Added anti-AI-slop UI/UX standards (visual hierarchy, WCAG AA contrast, responsive layout, keyboard accessibility) alongside clean system flow & boundary design.
+- **Clean Code, UI Completeness & Data Safety (`skills/denvora-ai-skills/references/quality-and-data-safety.md`):**
+  - Added clean code standards (single-purpose functions, shallow nesting, DRY, explicit error handling), the **4 UI States Rule** (Loading, Empty, Error, Success + double-submit locking), **DB migration & atomic transaction safety**, **safe refactoring**, and **regression-first bug fixes**.
+- **OWASP Cybersecurity Hardening (`skills/denvora-ai-skills/references/security-checklist.md`):**
+  - Expanded security checklist into secure-by-default **OWASP Top 10** coding guards (anti-IDOR ownership verification, SQLi/XSS/command-injection/path-traversal defense, SSRF/auth hardening, supply-chain checks, and security headers).
+- **Unified Roadmap, Prompts & Expanded 22-Case Benchmark Suite:**
+  - Added public [`docs/roadmap.md`](docs/roadmap.md) with clean Semantic Versioning (`v0.1.0` → `v0.2.0` → `v0.2.1` → `v0.3.0` → `v0.4.0` → `v0.5.0` → `v1.0.0`).
+  - Added Safe Refactoring and Session Handoff templates in [`docs/prompt-templates.md`](docs/prompt-templates.md).
+  - Expanded [`tests/test-cases.md`](tests/test-cases.md) and [`tests/results/TEMPLATE.md`](tests/results/TEMPLATE.md) from 15 to 22 benchmark cases (`B3`, `E3`, `V3`, `V4`, `H3`, `H4`, `H5`).
+  - Updated [`SECURITY.md`](SECURITY.md) with Secret & Privacy Shield guarantees.
+- **GitHub Packages Distribution Readiness:**
+  - Configured `package.json` as `@ardenpratamamaskuri404/denvora-ai-skills` targeting `https://npm.pkg.github.com` and automated package publishing in `.github/workflows/release.yml`.
+
 ## [0.2.1] - 2026-11-13
 
 ### Added
@@ -32,7 +51,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 - **Ready-to-Use Benchmark Fixtures (`tests/fixtures/`):**
   - Minimal reproducible projects (`react-null-user/`, `express-todo/`, `python-empty/`) linked from `tests/test-cases.md`.
 - **README & CI Enhancements:**
-  - Added live GitHub Actions badge, "Why This Instead of a Plain Rules File?" comparison, real Before vs. After demo, Mermaid workflow/debugging diagrams, Update & Uninstall instructions (EN/ID), and a 10-second smoke test.
+  - Added live GitHub Actions badge, "Why This Instead of a Plain Rules File?" comparison, real Before vs. After demo, monochrome workflow/debugging diagram (`assets/denvora-workflow.png`), Update & Uninstall instructions (EN/ID), and a 10-second smoke test.
   - Updated `scripts/validate-skill.py` to support multiline YAML frontmatter (`>-`/`|`), enforce Markdown-only files inside `skills/`, warn on high word count, and validate links across root docs, `docs/`, and `tests/`.
   - Updated `package.json` with `private: true` and maintainer `scripts` (plus cross-platform `scripts/run-validate.mjs` wrapper), and generalized `.github/ISSUE_TEMPLATE/install-problem.yml` for all supported agents.
 
@@ -66,6 +85,6 @@ Initial public draft of **denvora-ai-skills**.
   - `SECURITY.md`, `CONTRIBUTING.md`, and `CODE_OF_CONDUCT.md`.
 
 [Unreleased]: https://github.com/ardenpratamamaskuri404/denvora-ai-skills/compare/v0.2.1...HEAD
-[0.2.1]: https://github.com/ardenpratamamaskuri404/denvora-ai-skills/compare/v0.2.0...v0.2.1
+[0.2.1]: https://github.com/ardenpratamamaskuri404/denvora-ai-skills/releases/tag/v0.2.1
 [0.2.0]: https://github.com/ardenpratamamaskuri404/denvora-ai-skills/releases/tag/v0.2.0
 [0.1.0]: https://github.com/ardenpratamamaskuri404/denvora-ai-skills/releases/tag/v0.1.0
