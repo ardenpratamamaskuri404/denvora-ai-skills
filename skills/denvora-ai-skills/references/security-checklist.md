@@ -1,52 +1,109 @@
-# Pre-launch security checklist
+# Cybersecurity & OWASP Security Audit Guide
 
-Run through this before a web app, API, or bot goes online, or whenever the user asks "is it ready to deploy?".
+Apply **Inline Security Guards** automatically whenever writing auth, endpoints, file uploads, database queries, or external requests—and execute the **Full Security Audit Protocol** only when the user explicitly requests a security review, codebase audit, or pre-launch check.
 
-Report each item as done, not applicable, or needs work. Do not claim the app is "secure"; say which items you checked.
+Report every real finding strictly from inspected source code and verified local tests. Never claim an app is "100% secure"—state only the exact controls verified.
 
-## Secret & Privacy Shield (AI & Tool Safety)
+## Operating Modes & Safe Verification Boundary
 
-- [ ] **No secret forwarding:** Secrets, API keys, tokens, and `.env` files are never passed to external tools, search tools, or protocol extensions.
-- [ ] **Automatic redaction:** Any credentials appearing in logs or error traces are masked as `[REDACTED_SECRET]`.
-- [ ] **No environment dump:** No commands or scripts execute `printenv`, `process.env`, or dump system variables into chat or files.
-- [ ] **Local privacy boundary:** All proprietary user data and credentials remain strictly on the local machine.
+- **Inline Guards (default for coding tasks):** Apply Secret Shield and OWASP coding guards cleanly without rewriting unrelated files or running full-repo audit scans.
+- **Full Audit Mode (when user asks for audit / pre-launch review):** Inspect every relevant trust boundary systematically and deliver a severity-ranked Audit Report.
+- **Source-First Evidence Rule:** Every confirmed finding must trace a real path: `Untrusted Principal/Input → Trust Boundary Crossed → Unsanitized Operation → Concrete Impact → Smallest Safe Fix`. Speculation without a concrete code path belongs under **Not verified**, never as a confirmed vulnerability.
+- **Safe Local-Only Verification:** Never probe live deployed endpoints, external third-party APIs, or production databases to test exploits. Reproduce and verify fixes strictly against isolated local fixtures with dummy credentials.
 
-## Secrets in Code & Repository
+---
 
-- [ ] No API keys, passwords, tokens, or database URLs are hard-coded in source files
-- [ ] Secrets live in environment variables (`.env`) and `.env` is in `.gitignore`
-- [ ] A `.env.example` exists with placeholder values only
-- [ ] No secrets in git history (if one was committed, tell the user to **rotate the key**, removing it from the file is not enough)
-- [ ] Frontend code does not contain secret keys (anything in browser JS is public; `NEXT_PUBLIC_` / `VITE_` variables are visible to everyone)
+## 1. Secret & Privacy Shield (AI & Tool Safety)
 
-## Input and data
+- [ ] **No secret forwarding:** Secrets, API keys, tokens, and `.env` files are never passed into external tools, web searches, or protocol extensions.
+- [ ] **Automatic redaction:** Any credentials encountered in logs, stack traces, or pasted snippets are masked immediately as `[REDACTED_SECRET]`.
+- [ ] **No environment dump:** Never execute `printenv`, `env`, `process.env` dumps, or paste secret file contents into chat or committed files.
+- [ ] **Local privacy boundary:** Proprietary source config and credentials stay strictly on the user's machine.
 
-- [ ] User input is validated on the server, not only in the browser
-- [ ] Database queries use parameters / the ORM, not string concatenation (prevents SQL injection)
-- [ ] User-generated content is escaped when rendered (prevents XSS); avoid `dangerouslySetInnerHTML` / `{!! !!}` / `v-html` with user data
-- [ ] File uploads check type and size
+---
 
-## Authentication and access
+## 2. Secure-by-Default Coding Guards (Concrete Vulnerable vs. Secure Patterns)
 
-- [ ] Passwords are hashed with a proper library (bcrypt, argon2, framework default), never stored in plain text
-- [ ] Every protected route/API checks the user is logged in **and** allowed to access that specific record
-- [ ] Database rules are set (e.g. Supabase RLS enabled, Firebase rules not left in test mode)
+### A. Broken Access Control / IDOR (OWASP A01)
+Never trust client-supplied user IDs, roles, or prices (`req.body.userId`, `req.body.role`, `req.body.price`). Always resolve identity from the verified server session/JWT and enforce ownership at the query level:
 
-## Configuration
+```js
+// VULNERABLE (IDOR): anyone logged in can delete another user's order
+await db.orders.delete({ where: { id: req.params.id } });
 
-- [ ] Debug mode is off in production (`APP_DEBUG=false`, `DEBUG=False`, etc.)
-- [ ] CORS allows only the domains that need it, not `*` for authenticated APIs
-- [ ] HTTPS is used in production
-- [ ] Error messages shown to users do not reveal stack traces or internal details
+// SECURE: verify session identity AND ownership in the query
+const deleted = await db.orders.deleteMany({
+  where: { id: req.params.id, userId: req.session.userId },
+});
+if (deleted.count === 0) return res.status(404).json({ error: "Order not found" });
+```
 
-## Dependencies
+### B. Mass Assignment Protection
+Never pass raw `req.body` directly into ORM `.create()` or `.update()`. Explicitly pick validated allowlisted fields:
 
-- [ ] Run the stack's audit tool if available (`npm audit`, `pip-audit`, `composer audit`) and report the results honestly
-- [ ] No unused or unknown packages were added
+```js
+// VULNERABLE: attacker sends { email: "...", role: "admin" }
+await User.create(req.body);
 
-## Cost and abuse
+// SECURE: explicit allowlist from validated schema
+const { name, email } = parsedSchema.data;
+await User.create({ name, email, role: "member" });
+```
 
-- [ ] Paid APIs (AI, SMS, email) have rate limits or usage caps so a bot cannot run up a bill
-- [ ] Forms have basic spam protection if public
+### C. SQL, Command Injection & Path Traversal (OWASP A03)
+- **Parameterized queries only:** Always use placeholders (`$1`, `?`) or ORM query builders. Never build SQL strings with template literals (`SELECT * FROM users WHERE name = '${input}'`).
+- **No unsanitized shell commands:** Avoid `exec("cmd " + input)`. Use safe argument arrays (`execFile("convert", [safePath])`, `shell: false`) or built-in libraries.
+- **No `eval()` / `new Function()` / raw HTML injection:** Escape output cleanly; avoid `dangerouslySetInnerHTML`, `{!! !!}`, or `v-html` on user-controlled strings (sanitize strictly with `DOMPurify` if rich HTML is explicitly required).
+- **Path Traversal Prevention (`../`):** Always resolve user file paths and enforce prefix containment inside the intended upload directory:
+  ```js
+  const safeRoot = path.resolve(UPLOAD_DIR);
+  const target = path.resolve(safeRoot, path.basename(userFileName));
+  if (!target.startsWith(safeRoot + path.sep)) throw new Error("Forbidden path");
+  ```
 
-If you cannot check an item (for example, hosting settings you have no access to), list it under "Not verified" with instructions for the user.
+### D. Authentication, Sessions, CSRF & SSRF (OWASP A07 / A10)
+- **Password hashing:** Always use `argon2` or `bcrypt` (cost `>= 10–12`), never plaintext, `MD5`, or unsalted `SHA256`.
+- **Tokens & Cookies:** Session cookies must use `HttpOnly`, `Secure` (in prod HTTPS), and `SameSite=Lax|Strict`. Signing secrets must be `>= 32` random bytes from `.env` with bounded token TTL (`expiresIn`).
+- **Timing-Safe Comparisons:** Compare webhook HMAC signatures or reset tokens with `crypto.timingSafeEqual`, never `===`.
+- **SSRF Defense:** If the backend fetches user-provided URLs (avatars, webhooks, previews), allow only `https:`/`http:` and resolve DNS to block private/loopback IP ranges (`127.0.0.1`, `localhost`, `169.254.169.254`, `10.0.0.0/8`, `192.168.0.0/16`).
+
+### E. Supply Chain & Dependency Hygiene
+- Verify every package name on the real registry before adding it (prevents AI-hallucinated *slopsquatting* / typosquatting malware).
+- Reject unverified `curl ... | bash` remote execution scripts.
+
+---
+
+## 3. Pre-Launch Security Audit Checklist
+
+### Secrets in Code & Git
+- [ ] Zero hardcoded API keys, passwords, JWT secrets, or connection strings in source files
+- [ ] `.env` is ignored in `.gitignore` and `.env.example` holds placeholder names only
+- [ ] Zero secrets in git history (if leaked previously, instruct user to **rotate the key immediately**)
+- [ ] Public client bundles (`NEXT_PUBLIC_`, `VITE_`) expose zero secret keys
+
+### Headers, Configuration & Abuse Protection
+- [ ] Production debug flags disabled (`APP_DEBUG=false`, `DEBUG=False`, `NODE_ENV=production`)
+- [ ] Strict CORS allowlist (never `origin: "*"` together with `credentials: true`)
+- [ ] Security headers active: `Content-Security-Policy`, `X-Content-Type-Options: nosniff`, `X-Frame-Options: DENY` (or `CSP frame-ancestors`), `Referrer-Policy: strict-origin-when-cross-origin`, `Strict-Transport-Security`
+- [ ] Error handlers strip stack traces, SQL messages, and filesystem paths from public responses
+- [ ] Rate limiting applied on login, OTP, password reset, registration, and paid/AI API routes
+- [ ] Dependency audit run (`npm audit`, `pip-audit`, `composer audit`) and exact vulnerabilities reported
+
+---
+
+## 4. Cybersecurity Audit Report Format (When Auditing Code)
+
+When performing a security audit, rank every real finding by severity (`Critical` / `High` / `Medium` / `Low`) with verified `file:line` references—never fabricate uninspected issues:
+
+```text
+Security Audit Summary
+- Scope Audited: <exact files/directories inspected>
+- Findings:
+  1. [HIGH] Broken Access Control (IDOR) — src/routes/orders.js:28
+     - Principal & Boundary: Authenticated customer calling DELETE /api/orders/:id crosses into other tenants' rows.
+     - Issue: Deletes order by req.params.id without verifying req.session.userId ownership.
+     - Impact: Any logged-in user can delete another customer's orders.
+     - Fix: Filter query by { id: req.params.id, userId: req.session.userId } and verify session first.
+- Passed Controls: <checked items with file paths>
+- Not Verified / Environment: <hosting TLS, cloud firewall, DB backup checks + commands>
+```

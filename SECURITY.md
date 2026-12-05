@@ -26,7 +26,8 @@ A major risk when using AI coding assistants is that an overly aggressive agent 
 5. **Explicit Confirmation for Destructive Actions:** The AI is forbidden from deleting files, overwriting `.env` or configuration files, resetting databases (`migrate:fresh`, `prisma migrate reset`), or running destructive git commands (`git reset --hard`, `git checkout -- .`, `git clean`, `push --force`) without asking you first and explaining what will be lost.
 6. **Git Hygiene:** The AI will not create commits, switch branches, or push code unless you explicitly ask it to.
 7. **Rollback Broken Changes:** If a change breaks your build or existing tests and cannot be resolved immediately, the AI is instructed to revert the broken edit rather than leaving your project in a broken state.
-8. **Pre-Launch Security Checklist:** Before you deploy an application, the skill provides a [Pre-Launch Security Checklist](skills/denvora-ai-skills/references/security-checklist.md) covering secrets, input validation, authentication, CORS, and dependency audits.
+8. **Secret & Privacy Shield:** The AI is strictly forbidden from reading `.env` secrets, private keys, or credentials into external tools, search payloads, or chat logs, must block `printenv` / `process.env` dumps, and must redact accidental token strings as `[REDACTED_SECRET]`.
+9. **Cybersecurity & Pre-Launch Security Audit:** The skill enforces OWASP Top 10 defensive coding guards (anti-IDOR, parameterized queries, path traversal & SSRF checks, auth/rate-limit hygiene) and provides a full [Cybersecurity & Pre-Launch Security Checklist](skills/denvora-ai-skills/references/security-checklist.md) for deployment audits.
 
 > **Important reminder:** Agent Skills are behavioral instructions, not OS-level sandboxes. Always use version control (`git`) and review terminal commands before approving them in your editor.
 

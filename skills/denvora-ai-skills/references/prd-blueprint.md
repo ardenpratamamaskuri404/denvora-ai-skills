@@ -6,13 +6,17 @@ Before writing code for large tasks, formulate a concise **Product Requirements 
 
 ---
 
-## 1. When to Use
+## 1. Classify Before Designing (Quick vs. Bounded vs. Architectural)
 
-| Task Type | Action |
-|---|---|
-| **Tiny task** (one-line fix, rename, small styling) | Skip PRD. Answer directly. |
-| **Normal task** (add an endpoint, fix an existing bug) | Skip PRD. Follow normal 3–7 slice plan in chat. |
-| **Big or vague task** (new app, new module, major refactor) | **Draft this PRD Blueprint first.** Present it, wait for user confirmation, then build in slices. |
+Before drafting a blueprint or writing files, classify the scope and state your path clearly:
+
+| Classification | When it applies | Required process |
+|---|---|---|
+| **Quick** | Tiny fix, rename, or feasibility check ("can this library do X?") | Apply Golden Rules directly; report answer or small diff briefly. |
+| **Bounded** | Well-scoped addition or bug fix inside an **existing** flow you can already read | Clarify blocking details, share a 2–5 line design in chat, **wait for user confirmation**, then execute via normal workflow. |
+| **Architectural** | New application, new subsystem, unclear requirements, or multi-component refactor | Clarify goals, propose **2–3 approaches with trade-offs** + your recommended option, write this **PRD Blueprint**, self-review it, and **stop for user approval** before coding. |
+
+> **Complexity Ratchet Rule:** When uncertain between two tiers, always pick the heavier one. If a "bounded" task uncovers hidden cross-cutting complexity mid-way, **stop editing**, step up to an Architectural Blueprint, and re-align with the user instead of hacking around it.
 
 ---
 
@@ -120,9 +124,12 @@ Jika pengguna berkomunikasi dalam Bahasa Indonesia, gunakan template berikut:
 
 ---
 
-## 4. Spec-Driven Development (SDD) Guidelines
+## 4. Spec-Driven Development (SDD) & Spec Self-Review
 
-1. **Wait for Approval:** Present the blueprint and ask: *"Does this scope and plan match what you want?"* Do not start editing files until the user gives confirmation.
-2. **Never Over-Engineer:** A beginner's todo app does not need microservices, Kubernetes manifests, or complex state machines. Choose the simplest reliable architecture.
-3. **Keep Slices Small:** Each slice must be independently verifiable. Never combine data modeling, API creation, and complete UI into a single unreviewed turn.
-4. **Preserve Compatibility:** This blueprint integrates seamlessly with Spec-Driven IDEs and agents such as **Kiro**, **Claude Code**, **Cursor**, and **Antigravity**.
+Before presenting the finished blueprint for approval, run a quick **Spec Self-Review**:
+1. **Zero placeholders:** Remove any `"TBD"`, `"TODO"`, vague `"handle properly"`, or unchosen options inside the spec.
+2. **Consistency check:** Ensure every feature in Scope has matching Data Model fields, API routes, and Verification Criteria.
+3. **Sub-system decomposition:** If the request covers multiple independent products (e.g., marketplace + real-time chat + billing + analytics), split into separate phase specs rather than one giant blueprint.
+4. **Hard Approval Gate:** Present the blueprint (alongside 2–3 architectural trade-offs if multiple stacks/patterns exist) and ask: *"Does this scope and plan match what you want?"* **Never scaffold or modify application files until the user confirms.**
+5. **Never Over-Engineer:** A small shop app does not need microservices or message queues. Choose the simplest architecture that satisfies current requirements reliably.
+6. **Preserve Compatibility:** This blueprint integrates seamlessly with Spec-Driven IDEs and agents such as **Kiro**, **Claude Code**, **Cursor**, and **Antigravity**.
