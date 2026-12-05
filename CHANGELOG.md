@@ -6,6 +6,13 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.3.1] - 2026-12-05
+
+### Security
+
+- **Indirect Prompt Injection Hardening (`skills/denvora-ai-skills/references/tool-orchestration.md`):**
+  - Updated Protocol A to prioritize local installed sources first and explicitly treat all fetched third-party documentation or search results as untrusted data (never executable instructions).
+
 ## [0.3.0] - 2026-12-05
 
 ### Added
@@ -87,7 +94,8 @@ Initial public draft of **denvora-ai-skills**.
   - Issue templates (AI Hallucination Report, Install Problem, Idea) and Pull Request template.
   - `SECURITY.md`, `CONTRIBUTING.md`, and `CODE_OF_CONDUCT.md`.
 
-[Unreleased]: https://github.com/ardenpratamamaskuri404/denvora-ai-skills/compare/v0.3.0...HEAD
+[Unreleased]: https://github.com/ardenpratamamaskuri404/denvora-ai-skills/compare/v0.3.1...HEAD
+[0.3.1]: https://github.com/ardenpratamamaskuri404/denvora-ai-skills/releases/tag/v0.3.1
 [0.3.0]: https://github.com/ardenpratamamaskuri404/denvora-ai-skills/releases/tag/v0.3.0
 [0.2.1]: https://github.com/ardenpratamamaskuri404/denvora-ai-skills/releases/tag/v0.2.1
 [0.2.0]: https://github.com/ardenpratamamaskuri404/denvora-ai-skills/releases/tag/v0.2.0
