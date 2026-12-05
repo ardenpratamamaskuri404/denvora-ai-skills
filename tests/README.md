@@ -8,7 +8,7 @@ These tests check whether denvora-ai-skills **actually** changes AI behavior. Th
 
 | File | Purpose |
 |---|---|
-| [test-cases.md](test-cases.md) | 15 test prompts with expected behaviors |
+| [test-cases.md](test-cases.md) | 22 test prompts with expected behaviors |
 | [scoring-rubric.md](scoring-rubric.md) | How to score each response (0-2 per check) |
 | [results/TEMPLATE.md](results/TEMPLATE.md) | Copy this to record a test run |
 
