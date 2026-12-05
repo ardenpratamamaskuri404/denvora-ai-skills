@@ -171,6 +171,20 @@ See [prompt-templates.md](prompt-templates.md) for ready-to-copy prompts in Engl
 
 ---
 
+## Option 6: GitHub Packages (npm Registry)
+
+Tagged releases are also published to GitHub Packages as `@ardenpratamamaskuri404/denvora-ai-skills`:
+
+```bash
+# Point the @ardenpratamamaskuri404 scope to GitHub Packages (with your GitHub token in ~/.npmrc)
+npm config set @ardenpratamamaskuri404:registry https://npm.pkg.github.com
+npm install @ardenpratamamaskuri404/denvora-ai-skills
+```
+
+*(Note: For most coding agents, **Option 1 (`npx skills add`)** is simpler because it needs no `.npmrc` token and copies directly into your agent's skill folder.)*
+
+---
+
 ## Keeping Your Project Clean (Git Hygiene)
 
 - **Want your whole team to share these AI rules?** Install at project scope and commit `.agents/skills/` (or `.claude/skills/`).
