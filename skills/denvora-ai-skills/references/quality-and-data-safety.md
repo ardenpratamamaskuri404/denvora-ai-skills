@@ -1,68 +1,115 @@
 # Clean Code, UI Completeness & Data Safety
 
-Read this when writing non-trivial application code, building UI views, refactoring shared modules, or changing database schemas, migrations, or API contracts.
+Read this whenever writing production logic, building UI views, refactoring shared code, or touching database schemas, migrations, or API endpoints. **Never deliver half-finished stubs or untested happy-path-only code.**
 
 ---
 
 ## 1. Clean Code & Maintainability Standards
 
-Keep generated code clean, readable, and effortless for a maintainer to review:
+### A. Single-Purpose Functions & Shallow Nesting (Guard Clauses)
+Deeply nested `if/else` blocks hide bugs and make maintenance painful. Validate edge cases early and return:
 
-1. **Single-purpose functions & shallow nesting:** Keep functions small and focused. Use early returns (`if (!user) return null;`) instead of deeply nested `if/else` pyramids.
-2. **DRY without over-abstraction:** Never copy-paste the same validation, formatting, or query block across files—extract one clear helper. At the same time, avoid needless abstractions that obscure simple code.
-3. **Predictable naming & project conventions:** Follow the repository's existing folder naming, module format (ESM vs CommonJS), TypeScript strictness, and error patterns.
-4. **Explicit error handling:** Never swallow errors with empty `catch {}` blocks. Handle failures cleanly with meaningful fallback behavior and non-sensitive messages.
-5. **Zero dead clutter:** Remove unused imports, dead variables, commented-out code blocks, and temporary debug prints before finishing.
+```js
+// Bad: deep nesting, mixed validation & side effects
+function processOrder(order, user) {
+  if (user) {
+    if (order && order.items.length > 0) {
+      if (order.total > 0) {
+        return saveOrder(order, user);
+      } else {
+        throw new Error("Invalid total");
+      }
+    }
+  }
+  return null;
+}
+
+// Good: explicit guard clauses, shallow nesting, clear failure paths
+function processOrder(order, user) {
+  if (!user) throw new UnauthorizedError("Authentication required");
+  if (!order?.items?.length) throw new ValidationError("Order has no items");
+  if (order.total <= 0) throw new ValidationError("Order total must be positive");
+
+  return saveOrder(order, user);
+}
+```
+
+### B. Zero Duplicate Logic (DRY Without Over-Engineering)
+- If two routes or components share validation, error formatting, date/currency math, or auth checks, extract **one well-named shared helper** instead of copy-pasting blocks.
+- Keep refactors readable—never create 5 layers of abstract factories for a 20-line helper.
+
+### C. Explicit Error Handling (Never Swallow Failures)
+- **Never** leave empty `catch (err) {}` blocks or blanket `catch` blocks that return `{ ok: true }` on failure.
+- Catch specific errors, log actionable non-secret context on the server (`[REDACTED_SECRET]` on sensitive strings), and return safe, descriptive user errors (`400`/`404`/`500`) without leaking stack traces or SQL internals.
+
+### D. Zero Half-Baked Placeholders or Dead Clutter
+Before marking any slice ready:
+- Zero `// TODO`, `// implement later`, `... existing code ...`, `pass`, or empty `onClick={() => {}}`.
+- Zero commented-out old code blocks, unused imports, unused variables, or `console.log` debug leftovers.
 
 ---
 
-## 2. The 4 UI States Rule
+## 2. The 4 UI States Rule + Form Guardrails
 
-Never build only the happy path ("Success") when data comes from an API, database, or async call. Check all four states:
+Every view rendering fetched or stored data MUST explicitly handle **all 4 states**—never crash when `data` is `null` or `[]`:
 
-| State | What the user must see | Common failure to avoid |
-|---|---|---|
-| **Loading** | Spinner, skeleton, or `"Loading..."` indicator | Blank white screen or crash while data is still `null` |
-| **Empty** | Helpful message + action button (e.g., `"No items yet. Add one."`) | Broken table or confusing blank area |
-| **Error** | Plain-language message + retry option | Silent failure or exposing raw stack trace |
-| **Success** | Actual data rendered cleanly | Crashing on optional/missing fields (`user?.name`) |
+```tsx
+if (isLoading) return <LoadingSkeleton label="Loading orders..." />;
+if (error) return <ErrorState message={error.message} onRetry={refetch} />;
+if (!orders || orders.length === 0) {
+  return <EmptyState title="No orders yet" action={<CreateOrderButton />} />;
+}
+return <OrdersList orders={orders} />;
+```
 
-Also guard interactive actions:
-- **Disable submit buttons while saving** (`isSubmitting`) so a double-click cannot create duplicate records or double payments.
-- **Keep form inputs visible on error** so the user does not lose everything they typed.
+### Mandatory Form & Action Safety
+1. **Lock submit buttons while saving:** Track `isSubmitting` (`disabled={isSubmitting}`), show `"Saving..."`, and prevent duplicate records caused by double-clicks.
+2. **Preserve input on error:** If the server rejects a form submission, keep everything the user already typed and show field-specific error feedback.
+3. **Optimistic updates only with rollback:** If updating UI optimistically before the server responds, always roll back cleanly if the request fails.
 
 ---
 
 ## 3. Edge Cases & Regression-First Bug Fixes
 
-Before finishing any feature or bug fix, check boundary inputs:
-- `null`, `undefined`, empty string `""`, or whitespace-only `"   "`
-- Empty array `[]` or zero `0` (remember `0` is falsy in JavaScript: check `count !== undefined`, not `if (count)`)
-- Negative numbers, duplicate items, and very long strings
+Before finishing any feature or bugfix, explicitly test/verify these boundary inputs:
+- `null`, `undefined`, empty string `""`, whitespace-only `"   "`
+- Empty arrays `[]`, zero `0` (`check count !== undefined`, never `if (count)` when `0` is valid!), negative numbers (`qty: -5`)
+- Unicode/special characters, duplicate IDs, oversized strings, expired tokens, network timeouts
 
-When fixing a bug:
-1. If automated tests exist in the project, **write or add a failing regression test first** that reproduces the bug (or define an exact check command).
-2. Fix the root cause cleanly.
-3. Confirm both the new regression test AND existing tests pass so the bug cannot silently return later.
-
----
-
-## 4. Database, Migration & Transaction Safety
-
-Database mistakes are far harder to undo than UI typos:
-
-1. **Never edit an already-applied migration file.** Always generate a **new** migration for schema changes so team and production databases stay in sync.
-2. **Warn before irreversible schema changes:** Dropping columns/tables, renaming columns without backfill, or adding `NOT NULL` constraints without defaults can fail or delete user data. Ask and explain the impact first.
-3. **Wrap multi-step writes in a transaction:** If two operations must succeed together (e.g., creating an order AND deducting product stock, or transferring balance), use an atomic database transaction (`prisma.$transaction`, `DB::transaction`, SQL `BEGIN ... COMMIT`). Never leave half-written data on error.
-4. **Always paginate list queries:** Never query an unbounded `SELECT *` / `findMany()` for user-facing lists without a limit or pagination default (e.g., `limit = 20`).
+### Regression-First Bugfix Discipline
+1. **Write or define the failing reproduction first:** If the repo has automated tests, write a failing unit/integration test matching the exact bug before editing production code (or define the exact command/input that reproduces it).
+2. **Fix the root cause cleanly** (never patch around symptoms with `try/catch`).
+3. **Run BOTH the new regression test and the entire existing test suite** after cleanup to confirm nothing regressed.
 
 ---
 
-## 5. Safe Refactoring & API Compatibility
+## 4. Database, Migration & Concurrency Safety
 
-When improving, renaming, or reorganizing code:
+1. **Never edit an already-applied migration file.** Always create a **new** incremental migration file so local, staging, and production migration tables never go out of sync.
+2. **Safe schema changes (Expand → Backfill → Switch → Contract):**
+   - Never run destructive column renames/drops (`ALTER TABLE ... DROP COLUMN`) without asking first and verifying zero code still reads that column.
+   - When adding a `NOT NULL` column to an existing table, always provide a safe `DEFAULT` or backfill nullable rows in a separate step before adding `NOT NULL`.
+3. **Atomic transactions for multi-step writes (Anti Race Condition):**
+   Never deduct stock or move money in separate unguarded queries (`check -> sleep -> update`). Always execute inside a database transaction with conditional/locked checks:
+   ```sql
+   -- Prevent double-spend / negative stock under concurrent requests:
+   BEGIN;
+   UPDATE products
+   SET stock = stock - $qty
+   WHERE id = $product_id AND stock >= $qty;
+   -- Verify 1 row affected before inserting order; otherwise ROLLBACK!
+   INSERT INTO orders (...) VALUES (...);
+   COMMIT;
+   ```
+4. **Eliminate N+1 queries & unbounded reads:**
+   - Never fetch a list of 100 items and run a separate query inside a `for` loop (`JOIN` or batch `WHERE id IN (...)` instead).
+   - Always apply pagination/limits (`LIMIT 20` or cursor pagination) on user-facing lists.
 
-1. **Check all callers before changing signatures:** Search the codebase for every import and call site of a function, component, or endpoint before renaming it or altering its parameters.
-2. **Preserve external API contracts:** Do not silently rename JSON response keys, URL paths, or database field names that an existing frontend or client expects—unless the user asked for that breaking change and all consumers are updated together.
-3. **Keep refactors scoped:** Clean up only the code relevant to the current task. Do not combine behavior changes and giant stylistic rewrites in a single untested edit.
-4. **Verify nothing broke:** Run type-check, tests, and build immediately after refactoring.
+---
+
+## 5. Safe Refactoring & API Compatibility Protocol
+
+1. **Trace all callers first:** Search the entire codebase (`import`, `require`, dynamic references, tests, routes) before renaming or altering any function, component prop, or endpoint.
+2. **Update every consumer atomically:** Update the definition, every caller, and every test together in the same verified slice.
+3. **Preserve API JSON & route contracts:** Do not silently rename JSON keys (`user_name` → `userName`), change date formats, or alter status codes consumed by clients unless requested and coordinated with all callers.
+4. **Re-verify immediately:** Run type-check (`tsc --noEmit`), tests, and production build after the refactor completes.
