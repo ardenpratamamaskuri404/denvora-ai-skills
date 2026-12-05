@@ -1,12 +1,13 @@
 name: Release
 
-# Push a tag like v0.1.0 to build the .skill file and attach it to a GitHub Release.
+# Push a tag like v0.3.0 to build release archives, create a GitHub Release, and publish to GitHub Packages.
 on:
   push:
     tags: ["v*"]
 
 permissions:
   contents: write
+  packages: write
 
 jobs:
   release:
@@ -17,6 +18,12 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+          registry-url: "https://npm.pkg.github.com"
+          scope: "@ardenpratamamaskuri404"
 
       - name: Validate skill
         run: python scripts/validate-skill.py
@@ -31,3 +38,8 @@ jobs:
             dist/denvora-ai-skills.skill
             dist/denvora-ai-skills.zip
           generate_release_notes: true
+
+      - name: Publish to GitHub Packages
+        run: npm publish
+        env:
+          NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
