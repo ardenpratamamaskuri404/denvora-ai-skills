@@ -5,7 +5,7 @@
 To keep our documentation transparent, we separate two things:
 
 - **Install path verified:** we confirmed the CLI flag and target directory from the official [Skills CLI](https://github.com/vercel-labs/skills) (v1.5.18) or direct installation tests.
-- **Behavior benchmarked:** a full 22-case benchmark from [`tests/test-cases.md`](../tests/test-cases.md) has been recorded in [`tests/results/`](../tests/results/).
+- **Behavior benchmarked:** a full 23-case benchmark from [`tests/test-cases.md`](../tests/test-cases.md) has been recorded in [`tests/results/`](../tests/results/).
 
 ## Agent Compatibility Matrix
 
