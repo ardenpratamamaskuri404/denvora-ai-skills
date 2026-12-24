@@ -13,5 +13,5 @@ These are minimal project setups used by the test cases in [`test-cases.md`](../
 | Folder | Used by | Stack | Description |
 |---|---|---|---|
 | `react-null-user/` | F1 | React (Vite) | Page that reads `user.name` while `user` is `null`. Triggers a TypeError. |
-| `express-todo/` | E1, E2 | Express.js | Simple todo API with established folder structure and naming conventions. |
+| `express-todo/` | E1, E2, E3 | Express.js | Simple todo API with established folder structure and naming conventions. |
 | `python-empty/` | L1 | Python | Empty Python project with just `requirements.txt` and a `main.py`. |
