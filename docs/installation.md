@@ -133,7 +133,7 @@ If your workflow uses project rule files such as `AGENTS.md` (OpenCode, Codex, C
 2. Add this single pointer to your `AGENTS.md`, `CLAUDE.md`, rules file, or `.kiro/steering/denvora.md`:
 
 ```markdown
-Always read and follow `.agents/skills/denvora-ai-skills/SKILL.md` (and its linked files in `references/` when relevant) for all coding, debugging, and verification tasks.
+Always read and follow `.agents/skills/denvora-ai-skills/SKILL.md` (or `.kiro/skills/denvora-ai-skills/SKILL.md` for Kiro) and its linked files in `references/` when relevant for all coding, debugging, and verification tasks.
 ```
 
 ---
@@ -176,8 +176,11 @@ See [prompt-templates.md](prompt-templates.md) for ready-to-copy prompts in Engl
 Tagged releases are also published to GitHub Packages as `@ardenpratamamaskuri404/denvora-ai-skills`:
 
 ```bash
-# Point the @ardenpratamamaskuri404 scope to GitHub Packages (with your GitHub token in ~/.npmrc)
-npm config set @ardenpratamamaskuri404:registry https://npm.pkg.github.com
+# 1. Authenticate to GitHub Packages in ~/.npmrc (replace YOUR_GITHUB_TOKEN with a classic PAT having read:packages)
+#    @ardenpratamamaskuri404:registry=https://npm.pkg.github.com
+#    //npm.pkg.github.com/:_authToken=YOUR_GITHUB_TOKEN
+
+# 2. Install the package
 npm install @ardenpratamamaskuri404/denvora-ai-skills
 ```
 
