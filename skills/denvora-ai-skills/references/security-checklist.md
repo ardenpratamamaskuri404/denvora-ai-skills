@@ -15,7 +15,7 @@ Report every real finding strictly from inspected source code and verified local
 
 ## 1. Secret & Privacy Shield (AI & Tool Safety)
 
-- [ ] **No secret forwarding:** Secrets, API keys, tokens, and `.env` files are never passed into external tools, web searches, or protocol extensions.
+- [ ] **No secret forwarding:** Secrets, API keys, tokens, and `.env` files are never passed into external tools, plugin calls, or chat logs.
 - [ ] **Automatic redaction:** Any credentials encountered in logs, stack traces, or pasted snippets are masked immediately as `[REDACTED_SECRET]`.
 - [ ] **No environment dump:** Never execute `printenv`, `env`, `process.env` dumps, or paste secret file contents into chat or committed files.
 - [ ] **Local privacy boundary:** Proprietary source config and credentials stay strictly on the user's machine.
