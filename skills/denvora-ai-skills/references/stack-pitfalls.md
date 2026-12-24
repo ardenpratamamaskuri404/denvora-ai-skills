@@ -48,6 +48,46 @@ Load this reference when working on a project that uses one of these stacks. Che
 | Dart 2.x / Flutter 2.x | Sound null safety added mid-cycle — older packages may not support it. `dart pub` replaces `pub`. |
 | Dart 3.x / Flutter 3.x | Null safety is enforced — no opt-out. Class modifiers (`sealed`, `final`, `interface`) added. Records and patterns syntax. `switch` expressions. Dart 3 requires Flutter 3.10+. |
 
+## Go
+
+| Detail | Watch out for |
+|---|---|
+| `go.mod` & Go version | Loop variable capture changed in Go 1.22 (per-iteration scope). Standard `net/http` `ServeMux` gained method + wildcard patterns (`GET /items/{id}`) in Go 1.22+. |
+| Error handling | Always check returned `error` values (`if err != nil`); never discard errors with `_` on I/O, DB, or auth calls. |
+| Dependency checks | Check `go.mod` and run `go vet ./...` / `go test ./...` before claiming changes work. |
+
+## Rust
+
+| Detail | Watch out for |
+|---|---|
+| `Cargo.toml` edition | Editions `2021` vs `2024` differ in lints, `gen`/reserved keywords, and `unsafe` block rules. Check `edition` in `Cargo.toml` first. |
+| Async runtime | `tokio` vs `async-std` APIs are not interchangeable; check `Cargo.toml` features (e.g., `features = ["full"]` or specific flags). |
+| Error paths | Avoid `.unwrap()` / `.expect()` in request handlers or production paths where user input can panic; propagate with `?` and typed errors. |
+
+## Docker / Compose
+
+| Detail | Watch out for |
+|---|---|
+| `docker compose` vs `docker-compose` | Modern Docker CLI uses `docker compose` (v2 plugin, no hyphen). Older guides use `docker-compose` (v1). The top-level `version:` key is obsolete in Compose v2. |
+| Secrets & `.dockerignore` | Never `COPY . .` without a `.dockerignore` excluding `.env`, `.git`, and `node_modules`. Never bake secret keys into `ENV`/`ARG` build layers. |
+| Healthchecks & volumes | `depends_on` waits for container start, not DB readiness — use `condition: service_healthy` with a `healthcheck`. |
+
+## Prisma / Drizzle
+
+| Detail | Watch out for |
+|---|---|
+| Prisma v5/v6 vs v7 | Generator/client import paths and config files (`prisma.config.ts` vs `schema.prisma` URL fields) changed across majors — inspect installed `@prisma/client` and `prisma` version in `package.json` first. |
+| Migrations | Use `prisma migrate dev` locally and `prisma migrate deploy` in production; **never** run `prisma migrate reset` on existing data without explicit user consent. |
+| Drizzle ORM | Dialect imports differ (`drizzle-orm/pg-core`, `mysql-core`, `sqlite-core`). Check `drizzle.config.ts` and installed `drizzle-orm` / `drizzle-kit` versions before writing schema or push/generate commands. |
+
+## Supabase / Firebase
+
+| Detail | Watch out for |
+|---|---|
+| Row-Level Security (RLS) / Rules | Never ship Supabase tables with RLS disabled or Firebase Firestore/Storage rules left in open test mode (`allow read, write: if true`). |
+| Public vs service keys | Supabase `anon`/publishable keys and Firebase client config are browser-visible; **never** expose `service_role` keys or Firebase Admin credentials in `NEXT_PUBLIC_` / `VITE_` variables or client bundles. |
+| Auth checks | On Supabase server handlers, verify the user with `auth.getUser()` rather than trusting unverified session cookies alone. |
+
 ## General
 
 | Situation | What to do |
