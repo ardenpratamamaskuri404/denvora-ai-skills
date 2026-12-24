@@ -56,7 +56,7 @@ Before writing any code, gather real facts from the project:
 
 - **Language & runtime:** Check `package.json`, `requirements.txt` / `pyproject.toml`, `composer.json`, `pubspec.yaml`, `go.mod`, or `Cargo.toml`.
 - **Installed versions:** Installed versions dictate APIs (e.g., Next.js App Router async `cookies()` vs Pages Router, Tailwind v3 vs `@theme` v4, React 18 vs 19, Laravel 10 vs 11). See [stack-pitfalls.md](stack-pitfalls.md).
-- **External tools & docs:** If codebase indexing or doc lookup tools are available, follow [tool-orchestration.md](tool-orchestration.md) to verify APIs without ever passing `.env` or secret strings.
+- **Local symbol & source inspection:** Check installed sources and local codebase tools first per [tool-orchestration.md](tool-orchestration.md). Never pass `.env` or secret strings into any tool.
 - **Run, build, lint & test commands:** Read `scripts` in `package.json`, `Makefile`, CI workflows (`.github/workflows/`), or test directories.
 - **Existing conventions:** Check existing module style (ESM vs CommonJS), TypeScript strictness, auth middleware, ORM patterns, and styling setup.
 

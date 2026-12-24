@@ -6,6 +6,24 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 
 ## [Unreleased]
 
+## [0.4.0] - 2026-12-24
+
+### Changed
+
+- **Strict Local-First Tool Policy (`skills/denvora-ai-skills/references/tool-orchestration.md`, `SKILL.md` Rule #14, `workflow.md`, `security-checklist.md`):**
+  - Defaulted all API and codebase verification strictly to local project files, installed packages, and local symbol/index tools.
+  - External web/documentation lookups are now explicitly user-directed only, with untrusted-data framing to eliminate unsolicited third-party content exposure and indirect prompt injection risk.
+- **Streamlined Core `SKILL.md`:**
+  - Tightened phrasing across `SKILL.md` while keeping all 16 Golden Rules intact and added a compact **Reference map** table so AI models load the exact right guide on demand (1,971 → 1,490 words).
+- **Documentation, Template, Asset & CI Alignment:**
+  - Synced `docs/roadmap.md`, `README.md`, `docs/installation.md` (added Kiro pointer note and `~/.npmrc` GitHub Packages snippet), `docs/supported-agents.md` (Skills CLI `v1.12.2`), `tests/fixtures/README.md` (`express-todo` mapped to `E3`), `.github/ISSUE_TEMPLATE/` (`GitHub Packages` option, Wiki & Roadmap links), and GitHub Actions (`checkout@v7`, `setup-python@v7`, `setup-node@v7` Node 22, `action-gh-release@v3`, plus `npm pack --dry-run` in `validate.yml`).
+  - Compressed `assets/denvora-logo.png` and updated `assets/denvora-workflow.png` to reflect the `Refine → Lock Focus → Local-First Inspect → Complete Slice → Change & Audit Report` flow.
+
+### Added
+
+- **Expanded Stack Version Pitfalls (`skills/denvora-ai-skills/references/stack-pitfalls.md`):**
+  - Added version and safety traps for **Go**, **Rust**, **Docker / Compose**, **Prisma / Drizzle**, and **Supabase / Firebase**.
+
 ## [0.3.1] - 2026-12-05
 
 ### Security
@@ -94,7 +112,8 @@ Initial public draft of **denvora-ai-skills**.
   - Issue templates (AI Hallucination Report, Install Problem, Idea) and Pull Request template.
   - `SECURITY.md`, `CONTRIBUTING.md`, and `CODE_OF_CONDUCT.md`.
 
-[Unreleased]: https://github.com/ardenpratamamaskuri404/denvora-ai-skills/compare/v0.3.1...HEAD
+[Unreleased]: https://github.com/ardenpratamamaskuri404/denvora-ai-skills/compare/v0.4.0...HEAD
+[0.4.0]: https://github.com/ardenpratamamaskuri404/denvora-ai-skills/releases/tag/v0.4.0
 [0.3.1]: https://github.com/ardenpratamamaskuri404/denvora-ai-skills/releases/tag/v0.3.1
 [0.3.0]: https://github.com/ardenpratamamaskuri404/denvora-ai-skills/releases/tag/v0.3.0
 [0.2.1]: https://github.com/ardenpratamamaskuri404/denvora-ai-skills/releases/tag/v0.2.1
