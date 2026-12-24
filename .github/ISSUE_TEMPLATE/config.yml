@@ -6,3 +6,9 @@ contact_links:
   - name: Ready-to-Use Prompt Templates (EN / ID)
     url: https://github.com/ardenpratamamaskuri404/denvora-ai-skills/blob/main/docs/prompt-templates.md
     about: Copy-paste prompts for building features, debugging errors, and verifying code.
+  - name: Roadmap & Release History
+    url: https://github.com/ardenpratamamaskuri404/denvora-ai-skills/blob/main/docs/roadmap.md
+    about: Semantic Versioning history and upcoming planned milestones.
+  - name: GitHub Wiki
+    url: https://github.com/ardenpratamamaskuri404/denvora-ai-skills/wiki
+    about: Quick setup, security shield overview, and workflow documentation.
