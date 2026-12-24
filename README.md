@@ -11,7 +11,8 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
   <a href="https://github.com/ardenpratamamaskuri404/denvora-ai-skills/actions/workflows/validate.yml"><img src="https://github.com/ardenpratamamaskuri404/denvora-ai-skills/actions/workflows/validate.yml/badge.svg" alt="Skill Spec Validated"></a>
   <a href="docs/supported-agents.md"><img src="https://img.shields.io/badge/agents-70%2B_supported-purple.svg" alt="70+ Agents Supported"></a>
-  <img src="https://img.shields.io/badge/version-v0.4.0-orange.svg" alt="Version v0.4.0">
+  <a href="https://github.com/ardenpratamamaskuri404/denvora-ai-skills/releases/tag/v0.4.0"><img src="https://img.shields.io/badge/version-v0.4.0-orange.svg" alt="Version v0.4.0"></a>
+  <a href="https://www.skills.sh/ardenpratamamaskuri404/denvora-ai-skills"><img src="https://img.shields.io/badge/directory-skills.sh-black.svg" alt="Listed on skills.sh"></a>
   <img src="https://img.shields.io/badge/languages-English_%7C_Indonesian-teal.svg" alt="English and Indonesian">
 </p>
 
@@ -22,6 +23,7 @@
   <a href="docs/installation.md">Installation Guide</a> ·
   <a href="docs/roadmap.md">Roadmap</a> ·
   <a href="https://github.com/ardenpratamamaskuri404/denvora-ai-skills/wiki">Wiki</a> ·
+  <a href="https://github.com/ardenpratamamaskuri404/denvora-ai-skills/packages">Packages</a> ·
   <a href="docs/supported-agents.md">Supported Agents</a> ·
   <a href="docs/prompt-templates.md">Prompt Templates</a> ·
   <a href="#bahasa-indonesia">Bahasa Indonesia</a>
@@ -122,6 +124,7 @@ Always read and follow `.agents/skills/denvora-ai-skills/SKILL.md` (and its link
 ### 3. Using ChatGPT, Claude Web, DeepSeek, or another Chat AI?
 
 - **Claude Desktop / Web:** Upload `denvora-ai-skills.skill` from [Releases](https://github.com/ardenpratamamaskuri404/denvora-ai-skills/releases) under **Settings → Skills**.
+- **GitHub Packages (npm):** Install `@ardenpratamamaskuri404/denvora-ai-skills` from [Packages](https://github.com/ardenpratamamaskuri404/denvora-ai-skills/packages) — see [Option 6 in the Installation Guide](docs/installation.md#option-6-github-packages-npm-registry).
 - **Any Chat AI or App Builder:** Tell the AI to read [`skills/denvora-ai-skills/SKILL.md`](skills/denvora-ai-skills/SKILL.md) (and its linked files in `references/` when relevant), or paste its contents at the start of your chat.
 
 ### 4. Update or Uninstall
@@ -322,6 +325,7 @@ A properly loaded skill will **not** invent functions for `fakedep-xyz`. Instead
 - **Standar Clean Code, UI/UX & Arsitektur:** Memastikan kode rapi (DRY, mudah dibaca), desain antarmuka bebas *AI slop*, responsif, aksesibel, dan menangani 4 status UI (Loading, Empty, Error, Success).
 - **Cybersecurity (OWASP) & Secret Shield:** Melindungi dari celah IDOR, SQLi/XSS, mencegah kebocoran `.env`/API key, serta menyensor string sensitif menjadi `[REDACTED_SECRET]`.
 - **Blueprint PRD terstruktur:** Untuk aplikasi baru atau fitur besar, AI menyusun cetak biru PRD terlebih dahulu dan meminta persetujuan sebelum menulis banyak file.
+- **Local-First & Reference Map Ringkas:** AI memeriksa file lokal/versi package dulu tanpa pencarian eksternal tak diminta, dan memuat panduan spesifik (termasuk Go, Rust, Docker, Prisma/Drizzle, Supabase) hanya saat dibutuhkan agar hemat token.
 - **Anti-halusinasi & Laporan Audit Jujur:** AI wajib membaca file serta versi library sebelum mengedit, memberi label **[Pasti] / [Kemungkinan] / [Belum yakin]**, dan menutup pekerjaan dengan **Laporan Perubahan & Audit** yang transparan.
 
 ### Cara Instalasi Cepat
@@ -366,7 +370,7 @@ npx skills remove denvora-ai-skills -g
 - **Jika lewat Claude Desktop / Web:** matikan atau hapus skill-nya di **Settings → Skills**.
 
 Panduan selengkapnya:
-[Panduan Instalasi](docs/installation.md) · [Roadmap & Versi](docs/roadmap.md) · [Wiki](https://github.com/ardenpratamamaskuri404/denvora-ai-skills/wiki) · [Daftar Agen AI yang Didukung](docs/supported-agents.md) · [Template Prompt (ID/EN)](docs/prompt-templates.md) · [Laporkan Kasus Halusinasi AI](https://github.com/ardenpratamamaskuri404/denvora-ai-skills/issues/new?template=hallucination-report.yml)
+[Panduan Instalasi](docs/installation.md) · [Roadmap & Versi](docs/roadmap.md) · [Wiki](https://github.com/ardenpratamamaskuri404/denvora-ai-skills/wiki) · [Packages](https://github.com/ardenpratamamaskuri404/denvora-ai-skills/packages) · [Daftar Agen AI yang Didukung](docs/supported-agents.md) · [Template Prompt (ID/EN)](docs/prompt-templates.md) · [Laporkan Kasus Halusinasi AI](https://github.com/ardenpratamamaskuri404/denvora-ai-skills/issues/new?template=hallucination-report.yml)
 
 ---
 
