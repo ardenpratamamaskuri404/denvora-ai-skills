@@ -12,6 +12,7 @@ body:
         - npx skills add (global, -g)
         - Manual copy
         - .skill upload (Claude)
+        - GitHub Packages (npm install)
     validations:
       required: true
   - type: input
