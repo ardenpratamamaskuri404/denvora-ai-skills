@@ -11,7 +11,7 @@
   <a href="LICENSE"><img src="https://img.shields.io/badge/license-MIT-blue.svg" alt="MIT License"></a>
   <a href="https://github.com/ardenpratamamaskuri404/denvora-ai-skills/actions/workflows/validate.yml"><img src="https://github.com/ardenpratamamaskuri404/denvora-ai-skills/actions/workflows/validate.yml/badge.svg" alt="Skill Spec Validated"></a>
   <a href="docs/supported-agents.md"><img src="https://img.shields.io/badge/agents-70%2B_supported-purple.svg" alt="70+ Agents Supported"></a>
-  <img src="https://img.shields.io/badge/version-v0.3.1-orange.svg" alt="Version v0.3.1">
+  <img src="https://img.shields.io/badge/version-v0.4.0-orange.svg" alt="Version v0.4.0">
   <img src="https://img.shields.io/badge/languages-English_%7C_Indonesian-teal.svg" alt="English and Indonesian">
 </p>
 
@@ -254,11 +254,11 @@ skills/denvora-ai-skills/
     ├── design-and-architecture.md   # UI/UX craft (anti-AI-slop), accessibility & system flow design
     ├── quality-and-data-safety.md   # Clean code, 4 UI states, DB migrations/transactions & safe refactoring
     ├── security-checklist.md        # OWASP Top 10 coding guards, Secret Shield & pre-launch audit
-    ├── tool-orchestration.md        # Safe tool coordination & credential isolation
+    ├── tool-orchestration.md        # Local-first tool coordination, prompt-injection guard & Secret Shield
     ├── verification-checklist.md    # Evidence requirements & detailed Change/Audit Report template
     ├── debugging-protocol.md        # Root-cause debugging (one change at a time)
     ├── beginner-communication.md    # Clear, friendly communication guide (EN / ID)
-    └── stack-pitfalls.md            # Version-specific traps (Next.js, Tailwind, React, Laravel, Python, Flutter)
+    └── stack-pitfalls.md            # Version traps (Next.js, Tailwind, React, Laravel, Python, Flutter, Go, Rust, Docker, Prisma/Drizzle, Supabase/Firebase)
 ```
 
 ---
@@ -266,7 +266,7 @@ skills/denvora-ai-skills/
 ## How It Works
 
 <p align="center">
-  <img src="assets/denvora-workflow.png" alt="How denvora-ai-skills works: Inspect, Plan, Slice & Verify, Honest Report, and the 3-attempt debugging loop" width="100%">
+  <img src="assets/denvora-workflow.png" alt="How denvora-ai-skills works: Refine Prompt, Lock Focus, Local-First Inspect, Build Complete Slice, Verify, Change & Audit Report, and 3-attempt debugging loop" width="100%">
 </p>
 
 ---
@@ -291,8 +291,9 @@ We follow clean [Semantic Versioning](https://semver.org/):
 | `v0.2.0` | Released | Rules #10–13, `stack-pitfalls.md`, fixtures, bilingual report, workflow diagram |
 | `v0.2.1` | Released | PRD Blueprint (SDD), tool orchestration, Secret Shield, Kiro support |
 | `v0.3.0` | Released | Prompt Refiner & Focus Lock, Complete Anti-Stub Rule (#16), Design/UI Craft, OWASP Cybersecurity, Clean Code & Audit Report, 23-case tests, GitHub Packages & Wiki |
-| `v0.4.0` | Planned | Recorded multi-agent benchmarks (`tests/results/`), expanded stack guides (Go, Rust, Docker, Prisma, Supabase), CLI installer helper |
-| `v0.5.0` | Planned | Modular focus profiles (Frontend UI Craft, Backend/Auth Hardening, Pre-PR Audit) & additional language templates |
+| `v0.3.1` | Released | Hardened `tool-orchestration.md` against indirect prompt injection |
+| `v0.4.0` | Released | Local-first tool discipline (zero unsolicited external lookups), streamlined `SKILL.md`, Go/Rust/Docker/Prisma/Drizzle/Supabase stack pitfalls, synced docs/CI/Wiki, optimized logo & updated workflow diagram |
+| `v0.5.0` | Planned | Empirical multi-agent benchmarks (`tests/results/`), modular focus profiles (Frontend UI Craft, Backend/Auth Hardening, Pre-PR Audit) & additional language templates |
 | `v1.0.0` | Milestone | Empirically verified universal release with proven benchmark baseline across major coding agents |
 
 Full details: **[docs/roadmap.md](docs/roadmap.md)** · **[CHANGELOG.md](CHANGELOG.md)** · **[GitHub Wiki](https://github.com/ardenpratamamaskuri404/denvora-ai-skills/wiki)**.
